@@ -74,17 +74,17 @@ export const Header = ({
             </h1>
             
             
-            <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] sm:text-[11px] font-bold text-emerald-400 uppercase tracking-wider whitespace-nowrap">
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-400 uppercase tracking-wider whitespace-nowrap">
               {currentDoctor?.is_ayush_practitioner ? 'AYUSH #14' : 'OPD #104'}
             </span>
             
             {isDetailView && (
-              <span className="hidden md:inline-flex px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-[10px] font-bold text-cyan-300 uppercase tracking-wider">
+              <span className="hidden md:inline-flex px-2 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-xs font-bold text-cyan-300 uppercase tracking-wider">
                 Case Sheet Active
               </span>
             )}
           </div>
-          <p className="hidden xs:block text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wide truncate max-w-[160px] sm:max-w-none">
+          <p className="hidden xs:block text-xs text-slate-400 font-medium tracking-wide truncate max-w-[160px] sm:max-w-none">
             Ministry of Ayush • AIIA Hospital
           </p>
         </div>
@@ -108,14 +108,14 @@ export const Header = ({
         <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-300 text-xs font-semibold">
           <Users className="w-3.5 h-3.5 text-cyan-400" />
           <span>Queue:</span>
-          <span className="font-mono font-bold text-white bg-slate-950 px-2 py-0.5 rounded border border-slate-700/80">
+          <span className="font-mono font-bold text-white bg-slate-950 px-2 py-0.5 rounded-lg border border-slate-700/80">
             {waitingPatientsCount}
           </span>
         </div>
 
         {/* Emergency Red Flags Pill */}
         {activeRedFlagsCount > 0 && (
-          <div className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] sm:text-xs font-bold animate-alert-pulse">
+          <div className="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold animate-alert-pulse">
             <Flame className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
             <span>{activeRedFlagsCount} <span className="hidden xs:inline">Alert</span></span>
           </div>
@@ -134,7 +134,7 @@ export const Header = ({
               <div className="text-xs font-bold text-slate-100 flex items-center gap-1.5">
                 <span>{currentDoctor.name}</span>
               </div>
-              <div className="flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
+              <div className="flex items-center gap-1 text-xs text-emerald-400 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{currentDoctor.active_opd_room || 'OPD Active'}</span>
               </div>
@@ -142,7 +142,8 @@ export const Header = ({
           </div>
         )}
 
-        {/* Light / Dark Mode Toggle Button */}
+        {/* Standardized Secondary Actions (Ghost/Outline Pattern) */}
+        {/* 1. Theme Toggle */}
         <button
           onClick={onToggleTheme}
           type="button"
@@ -162,25 +163,26 @@ export const Header = ({
           )}
         </button>
 
-        {/* Switch Role Button */}
+        {/* 2. Switch Role */}
         <button
           onClick={onSwitchDoctor}
           type="button"
           title="Switch between AYUSH and Allopathic OPD profile"
-          className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer"
+          className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer shadow-sm"
         >
           <UserCheck className="w-3.5 h-3.5 text-cyan-400" />
           <span className="hidden sm:inline">Switch</span>
         </button>
 
-        {/* Logout Button */}
+        {/* 3. Logout (Standardized with secondary buttons) */}
         <button
           onClick={onLogout}
           type="button"
           title="Sign out of Doctor Console"
-          className="p-2 rounded-xl bg-slate-800 hover:bg-rose-950/50 hover:text-rose-400 hover:border-rose-800/60 border border-slate-700 text-slate-400 transition cursor-pointer"
+          className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800 hover:bg-rose-950/50 hover:text-rose-400 hover:border-rose-800/60 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer shadow-sm"
         >
           <LogOut className="w-4 h-4" />
+          <span className="hidden sm:inline">Logout</span>
         </button>
       </div>
     </header>

@@ -53,16 +53,16 @@ export const PatientListPage = ({
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Top Clinical Profile & Live Sync Header */}
-      <div className="bg-slate-900/95 backdrop-blur-xl p-6 sm:p-7 rounded-3xl border border-slate-800 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="bg-slate-900/95 backdrop-blur-xl p-6 sm:p-7 rounded-2xl border border-slate-800 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-600 text-slate-950 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/25">
             <HeartPulse className="w-9 h-9 stroke-[2.5]" />
           </div>
           <div className="space-y-1">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight">
                 {currentDoctor?.name || 'Dr. Anand Kulkarni (MD Ayu)'}
-              </h1>
+              </h2>
               <span className="text-xs sm:text-sm font-bold px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 {currentDoctor?.active_opd_room || 'OPD Room #14'}
               </span>
@@ -74,37 +74,48 @@ export const PatientListPage = ({
         </div>
 
         {/* Live Network Status & Refresh */}
-        <div className="flex items-center gap-4 flex-wrap shrink-0">
-          <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-sm font-bold bg-slate-950/80 border-slate-800">
+        <div className="flex items-center gap-3.5 flex-wrap shrink-0">
+          {/* Status Indicator: Styled distinctly as an ambient pill badge (not an interactive button) */}
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-950/70 border border-slate-800/80">
             {isLiveApi ? (
               <>
-                <Wifi className="w-4 h-4 text-emerald-400 animate-pulse" />
-                <span className="text-emerald-300 font-mono">Live API Connected</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-emerald-300 font-mono">Live API</span>
               </>
             ) : (
               <>
-                <WifiOff className="w-4 h-4 text-amber-400" />
-                <span className="text-amber-300 font-mono">Resilient Fallback Mode</span>
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                <span className="text-amber-300 font-mono">Resilient Fallback</span>
               </>
             )}
           </div>
 
+          {/* Sync Button: Standard Secondary outline button token */}
           <button
             onClick={() => refetch()}
             disabled={isRefreshing}
-            className="px-4 py-2.5 rounded-2xl border border-slate-700 bg-slate-800 hover:bg-slate-750 text-slate-200 text-sm font-bold transition flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50 min-h-[44px]"
+            className="px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
             title="Refresh Patient Queue"
           >
-            <RefreshCw className={`w-4 h-4 text-cyan-400 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-cyan-400 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Sync Queue</span>
           </button>
 
-          <div className="text-right border-l border-slate-800 pl-4 hidden sm:block">
+          {/* OPD Roster Metric with generous spacing and unambiguous sub-label */}
+          <div className="text-right border-l border-slate-800/80 pl-5 sm:pl-6 ml-1 hidden sm:block">
             <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-              Total Patients
+              Today's OPD Roster
             </div>
-            <div className="text-xl font-black text-cyan-400 font-mono">
-              {totalCount} Active
+            <div className="flex items-baseline justify-end gap-1.5">
+              <span className="text-xl font-black text-cyan-400 font-mono">
+                {totalCount}
+              </span>
+              <span className="text-xs text-slate-400 font-medium">
+                Registered
+              </span>
+            </div>
+            <div className="text-xs text-slate-400 font-medium mt-0.5">
+              {routineCount + highRedFlagsCount} in Queue • {counts.completed} Done
             </div>
           </div>
         </div>
@@ -126,7 +137,7 @@ export const PatientListPage = ({
       {/* Filter and Search Bar (Bigger Controls) */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Queue Filter">
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1 flex items-center gap-1.5">
             <Filter className="w-4 h-4 text-cyan-400" /> Filter Queue:
           </span>
@@ -136,8 +147,10 @@ export const PatientListPage = ({
             return (
               <button
                 key={tab}
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setActiveFilter(tab)}
-                className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isSelected
                     ? isRedFlagTab
                       ? 'bg-rose-600 text-white shadow-lg shadow-rose-950/50 animate-alert-pulse font-black'
@@ -170,16 +183,16 @@ export const PatientListPage = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search patient name, token, MRN..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition shadow-inner font-medium"
+            className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition shadow-inner font-medium"
           />
         </div>
       </div>
 
       {/* Quick Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-4 rounded-3xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold">
+            <div className="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 font-bold">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
@@ -192,9 +205,9 @@ export const PatientListPage = ({
           </span>
         </div>
 
-        <div className="p-4 rounded-3xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-bold">
+            <div className="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-bold">
               <Clock className="w-6 h-6" />
             </div>
             <div>
@@ -240,7 +253,7 @@ export const PatientListPage = ({
               <button
                 type="button"
                 onClick={() => setActiveFilter('Completed')}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-750 text-cyan-300 border border-slate-700 transition cursor-pointer"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-cyan-300 border border-slate-700 transition cursor-pointer"
               >
                 View Completed Cases ({counts.completed})
               </button>
@@ -248,7 +261,7 @@ export const PatientListPage = ({
                 <button
                   type="button"
                   onClick={() => resetAllCompleted()}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition cursor-pointer"
                 >
                   Reset Demo Queue
                 </button>
@@ -267,6 +280,13 @@ export const PatientListPage = ({
             const isHighRedFlag = Boolean(
               patient.has_red_flags || (alert && alert.severity === 'HIGH')
             );
+
+            // Sanitized patient display name to avoid 'string' developer placeholder
+            const rawName = (patient.full_name || '').trim();
+            const isPlaceholder = !rawName || ['string', 'test', 'null', 'undefined', 'n/a'].includes(rawName.toLowerCase());
+            const displayName = isPlaceholder
+              ? (patient.token ? `Patient #${patient.token}` : `Walk-in Patient #${patient.patient_id || 'OPD'}`)
+              : rawName;
 
             // 1-line chief complaint summary
             const oneLineComplaint =
@@ -301,7 +321,7 @@ export const PatientListPage = ({
                       </span>
 
                       <h3 className="text-base sm:text-lg font-black text-white group-hover:text-cyan-300 transition">
-                        {patient.full_name || 'Walk-in Patient'}
+                        {displayName}
                       </h3>
 
                       <span className="text-xs sm:text-sm text-slate-400 font-bold">
@@ -346,7 +366,7 @@ export const PatientListPage = ({
                         e.stopPropagation();
                         onSelectPatient(patient.patient_id);
                       }}
-                      className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-1.5 transition cursor-pointer shadow-md ${
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer shadow-md active:scale-95 ${
                         isHighRedFlag
                           ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-rose-950/40'
                           : 'bg-gradient-to-r from-teal-400 to-cyan-400 hover:from-teal-300 hover:to-cyan-300 text-slate-950 shadow-cyan-500/20'

@@ -144,7 +144,8 @@ const htmlContent = `<!DOCTYPE html>
     .card-doctor .icon-wrapper { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
     .card-backend .icon-wrapper { background: rgba(16, 185, 129, 0.15); color: #34d399; }
 
-    .card h3 {
+    /* Issue 1 Fix: Correct heading hierarchy (H2 inside cards under page H1) */
+    .card h2 {
       font-family: 'Outfit', sans-serif;
       font-size: 1.5rem;
       font-weight: 700;
@@ -152,13 +153,28 @@ const htmlContent = `<!DOCTYPE html>
       color: #ffffff;
     }
 
+    /* Issue 2 Fix: Flex child stretching to lock button vertical alignment */
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: 1.25rem;
+    }
+
     .card p {
       font-size: 0.95rem;
       color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
+    /* Issue 3 Fix: Unified primary CTA brand styling */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -171,22 +187,37 @@ const htmlContent = `<!DOCTYPE html>
       text-decoration: none;
       transition: all 0.2s ease;
       cursor: pointer;
+      background: var(--accent-emerald);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
     }
 
-    .btn-patient { background: #0284c7; color: white; }
-    .btn-patient:hover { background: #0369a1; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4); }
+    .btn:hover {
+      background: #047857;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.45);
+    }
 
-    .btn-doctor { background: #7e22ce; color: white; }
-    .btn-doctor:hover { background: #6b21a8; box-shadow: 0 4px 12px rgba(126, 34, 206, 0.4); }
-
-    .btn-backend { background: var(--accent-emerald); color: white; }
-    .btn-backend:hover { background: #047857; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4); }
-
+    /* Issue 4 Fix: High-contrast legible technical route metadata badge */
     .port-tag {
-      font-size: 0.8rem;
-      color: #64748b;
-      font-family: monospace;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       margin-top: 0.75rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .port-tag code {
+      color: #38bdf8;
+      font-weight: 600;
     }
 
     footer {
@@ -211,46 +242,52 @@ const htmlContent = `<!DOCTYPE html>
 
       <!-- Patient Kiosk UI -->
       <div class="card card-patient">
-        <div>
-          <div class="icon-wrapper">📱</div>
-          <h3>Patient Kiosk Portal</h3>
+        <div class="card-content">
+          <div class="icon-wrapper" aria-hidden="true">📱</div>
+          <h2>Patient Kiosk Portal</h2>
           <p>Multimodal intake flow with voice-to-text, consent capture, body pain map, and AI follow-up interview for OPD patients.</p>
         </div>
-        <div>
-          <a href="/patient" class="btn btn-patient">
-            Open Patient Portal ➔
+        <div class="card-actions">
+          <a href="/patient" class="btn">
+            Open Patient Portal <span aria-hidden="true">➔</span>
           </a>
-          <div class="port-tag">Route: /patient ➔ ${PATIENT_APP_URL}</div>
+          <div class="port-tag">
+            <span>Route:</span> <code>/patient</code> <span aria-hidden="true">➔</span> <code>${PATIENT_APP_URL}</code>
+          </div>
         </div>
       </div>
 
       <!-- Doctor Dashboard -->
       <div class="card card-doctor">
-        <div>
-          <div class="icon-wrapper">👨‍⚕️</div>
-          <h3>Doctor Dashboard</h3>
+        <div class="card-content">
+          <div class="icon-wrapper" aria-hidden="true">👨‍⚕️</div>
+          <h2>Doctor Dashboard</h2>
           <p>Physician evaluation console displaying short patient summaries, active waiting queue, red-flag emergency alerts, and AI OCR records.</p>
         </div>
-        <div>
-          <a href="/doctor" class="btn btn-doctor">
-            Open Doctor Console ➔
+        <div class="card-actions">
+          <a href="/doctor" class="btn">
+            Open Doctor Console <span aria-hidden="true">➔</span>
           </a>
-          <div class="port-tag">Route: /doctor ➔ ${DOCTOR_APP_URL}</div>
+          <div class="port-tag">
+            <span>Route:</span> <code>/doctor</code> <span aria-hidden="true">➔</span> <code>${DOCTOR_APP_URL}</code>
+          </div>
         </div>
       </div>
 
       <!-- FastAPI Backend & API Docs -->
       <div class="card card-backend">
-        <div>
-          <div class="icon-wrapper">⚙️</div>
-          <h3>FastAPI Backend & API Docs</h3>
+        <div class="card-content">
+          <div class="icon-wrapper" aria-hidden="true">⚙️</div>
+          <h2>FastAPI Backend & API Docs</h2>
           <p>Interactive Swagger API documentation, SQL database tables, clinical session logs, and ABDM FHIR integration endpoints.</p>
         </div>
-        <div>
-          <a href="/docs" class="btn btn-backend">
-            Open Swagger Docs ➔
+        <div class="card-actions">
+          <a href="/docs" class="btn">
+            Open Swagger Docs <span aria-hidden="true">➔</span>
           </a>
-          <div class="port-tag">Route: /docs ➔ ${BACKEND_API_URL}/docs</div>
+          <div class="port-tag">
+            <span>Route:</span> <code>/docs</code> <span aria-hidden="true">➔</span> <code>${BACKEND_API_URL}/docs</code>
+          </div>
         </div>
       </div>
 

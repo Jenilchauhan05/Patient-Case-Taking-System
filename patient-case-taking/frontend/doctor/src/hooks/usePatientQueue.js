@@ -41,11 +41,15 @@ export function usePatientQueue() {
       const normalizedQueue = rawList.map((p, idx) => {
         const pIdStr = String(p.patient_id || idx + 1);
         const isCompleted = completedIds.has(pIdStr) || p.status === 'completed';
+        const rawName = (p.full_name || '').trim();
+        const isPlaceholder = !rawName || ['string', 'test', 'null', 'undefined', 'n/a'].includes(rawName.toLowerCase());
+        const token = p.token || p.queue_number || `A-${100 + (p.patient_id || idx + 1)}`;
         return {
           ...p,
+          full_name: isPlaceholder ? `Walk-in Patient #${token}` : rawName,
           status: isCompleted ? 'completed' : (p.status || 'waiting'),
-          token: p.token || p.queue_number || `A-${100 + (p.patient_id || idx + 1)}`,
-          queue_number: p.queue_number || p.token || `A-${100 + (p.patient_id || idx + 1)}`,
+          token,
+          queue_number: p.queue_number || token,
           mrn: p.mrn || `MRN-2026-0${p.patient_id || idx + 1}`,
           check_in_time: p.check_in_time || 'Just now',
           age: p.age || 35,

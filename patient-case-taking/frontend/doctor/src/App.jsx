@@ -204,7 +204,7 @@ export function App() {
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="fixed top-5 right-5 z-50 animate-bounce">
-          <div className={`px-4 py-3 rounded-2xl shadow-2xl border text-xs font-bold flex items-center gap-2 ${
+          <div className={`px-4 py-2.5 rounded-xl shadow-2xl border text-xs font-bold flex items-center gap-2 ${
             toastMessage.type === 'warning'
               ? 'bg-rose-950/95 border-rose-500/50 text-rose-200'
               : toastMessage.type === 'info'
@@ -232,10 +232,10 @@ export function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      {/* Horizontal Stepper Sub-Navbar matching Patient UI */}
-      <div className="relative z-20 w-full bg-slate-900/60 backdrop-blur-md border-b border-slate-800/60 py-2 sm:py-3 px-2 sm:px-8">
+      {/* Horizontal Stepper Sub-Navbar matching Unified Design System */}
+      <nav aria-label="Clinical workflow steps" className="relative z-20 w-full bg-slate-900/60 backdrop-blur-md border-b border-slate-800/60 py-2 sm:py-2.5 px-2 sm:px-8">
         <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-3 gap-1.5 sm:gap-4 relative">
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 relative">
             {workflowSteps.map((step) => {
               const isCompleted = step.number < currentStep;
               const isCurrent = step.number === currentStep;
@@ -244,21 +244,22 @@ export function App() {
                 <button
                   key={step.number}
                   type="button"
+                  aria-current={isCurrent ? 'step' : undefined}
                   onClick={() => handleStepClick(step.number)}
-                  className={`group flex items-center gap-1.5 sm:gap-3 p-1.5 sm:p-2.5 rounded-xl sm:rounded-2xl transition-all text-left cursor-pointer min-w-0 ${
+                  className={`group flex items-center gap-2 sm:gap-3 px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl transition-all text-left cursor-pointer min-w-0 ${
                     isCurrent
                       ? 'bg-cyan-500/15 border border-cyan-500/40 shadow-md shadow-cyan-500/10'
                       : isCompleted
-                      ? 'bg-slate-900/40 border border-teal-500/30 text-teal-300'
+                      ? 'bg-slate-900/40 border border-teal-500/30 text-teal-300 hover:border-teal-500/50'
                       : 'bg-slate-950/30 border border-slate-800/50 text-slate-500 hover:border-slate-700'
                   }`}
                 >
                   <div
-                    className={`w-6 h-6 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-[11px] sm:text-sm shrink-0 transition-all ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 transition-all ${
                       isCompleted
                         ? 'bg-teal-500 text-slate-950 shadow-sm'
                         : isCurrent
-                        ? 'bg-cyan-400 text-slate-950 ring-2 sm:ring-4 ring-cyan-500/20 font-black'
+                        ? 'bg-cyan-400 text-slate-950 ring-2 ring-cyan-500/20 font-black'
                         : 'bg-slate-800 text-slate-400'
                     }`}
                   >
@@ -266,12 +267,12 @@ export function App() {
                   </div>
 
                   <div className="truncate min-w-0">
-                    <div className={`text-[11px] sm:text-sm font-bold truncate ${
+                    <div className={`text-xs sm:text-sm font-bold truncate ${
                       isCurrent ? 'text-white' : isCompleted ? 'text-teal-300' : 'text-slate-400'
                     }`}>
                       {step.title}
                     </div>
-                    <div className="text-[10px] text-slate-500 hidden sm:block">
+                    <div className="text-xs text-slate-500 hidden sm:block">
                       {step.sub}
                     </div>
                   </div>
@@ -280,7 +281,7 @@ export function App() {
             })}
           </div>
         </div>
-      </div>
+      </nav>
 
       {/* Main Clinical Workspace */}
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 py-4 sm:py-6">
@@ -326,7 +327,7 @@ export function App() {
           <span className="sm:hidden">DPDP & ABDM Compliant</span>
         </div>
 
-        <div className="hidden md:flex items-center gap-2 font-mono text-[11px] text-slate-500">
+        <div className="hidden md:flex items-center gap-2 font-mono text-xs text-slate-400">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>AIIA Central Hospital • Clinical Decision Support Terminal</span>
         </div>
