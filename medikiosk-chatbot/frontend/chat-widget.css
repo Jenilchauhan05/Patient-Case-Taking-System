@@ -1,0 +1,382 @@
+/* ==========================================================================
+   MediKiosk Assistant — Embeddable Chat Widget Styles
+   Primary color: #0d6efd (Kiosk Medical Blue)
+   Touchscreen-friendly, accessible, mobile-responsive
+   ========================================================================== */
+
+:root {
+  --medikiosk-primary: #0d6efd;
+  --medikiosk-primary-hover: #0b5ed7;
+  --medikiosk-primary-light: #e7f1ff;
+  --medikiosk-bg-white: #ffffff;
+  --medikiosk-text-dark: #1e293b;
+  --medikiosk-text-muted: #64748b;
+  --medikiosk-bot-bubble: #f1f5f9;
+  --medikiosk-border: #e2e8f0;
+  --medikiosk-shadow: 0 12px 36px -4px rgba(13, 110, 253, 0.18), 0 8px 24px -4px rgba(0, 0, 0, 0.12);
+  --medikiosk-radius: 16px;
+  --medikiosk-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Floating Trigger Button */
+.medikiosk-chat-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--medikiosk-primary);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.35);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 999999;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.medikiosk-chat-trigger:hover {
+  background-color: var(--medikiosk-primary-hover);
+  transform: scale(1.06);
+  box-shadow: 0 10px 28px rgba(13, 110, 253, 0.45);
+}
+
+.medikiosk-chat-trigger:active {
+  transform: scale(0.95);
+}
+
+.medikiosk-chat-trigger svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+/* Status badge on trigger */
+.medikiosk-trigger-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  background-color: #10b981;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+}
+
+/* Chat Window Container (320px wide, 420px tall) */
+.medikiosk-chat-window {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 320px;
+  height: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 120px);
+  background-color: var(--medikiosk-bg-white);
+  border-radius: var(--medikiosk-radius);
+  box-shadow: var(--medikiosk-shadow);
+  border: 1px solid var(--medikiosk-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 999999;
+  font-family: var(--medikiosk-font);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+}
+
+.medikiosk-chat-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.medikiosk-chat-window.minimized {
+  height: 54px !important;
+  width: 280px !important;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 14px 14px 4px 4px;
+}
+
+.medikiosk-chat-window.minimized .medikiosk-chat-messages,
+.medikiosk-chat-window.minimized .medikiosk-chat-input-area,
+.medikiosk-chat-window.minimized .medikiosk-disclaimer {
+  display: none !important;
+}
+
+.medikiosk-chat-window.maximized {
+  width: 560px !important;
+  height: 680px !important;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 60px);
+  border-radius: 20px;
+}
+
+/* Header */
+.medikiosk-chat-header {
+  background: var(--medikiosk-primary);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.medikiosk-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.medikiosk-avatar-icon {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.medikiosk-avatar-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: #ffffff;
+}
+
+.medikiosk-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.medikiosk-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.medikiosk-header-status {
+  font-size: 11px;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.medikiosk-status-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #34d399;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.medikiosk-close-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.medikiosk-close-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.medikiosk-close-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+/* Messages Area */
+.medikiosk-chat-messages {
+  flex: 1;
+  padding: 14px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fafbfc;
+  scroll-behavior: smooth;
+}
+
+/* Custom subtle scrollbar */
+.medikiosk-chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+.medikiosk-chat-messages::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Chat Bubbles */
+.medikiosk-message {
+  max-width: 82%;
+  padding: 9px 13px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* User Message (Right-aligned, Blue) */
+.medikiosk-message.user {
+  align-self: flex-end;
+  background-color: var(--medikiosk-primary);
+  color: #ffffff;
+  border-radius: 14px 14px 2px 14px;
+}
+
+/* Bot Message (Left-aligned, Light Gray) */
+.medikiosk-message.bot {
+  align-self: flex-start;
+  background-color: var(--medikiosk-bot-bubble);
+  color: var(--medikiosk-text-dark);
+  border-radius: 14px 14px 14px 2px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Typing Indicator (Three Bouncing Dots) */
+.medikiosk-typing-indicator {
+  display: none;
+  align-self: flex-start;
+  background-color: var(--medikiosk-bot-bubble);
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 2px;
+  margin-bottom: 4px;
+}
+
+.medikiosk-typing-indicator.active {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.medikiosk-typing-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #94a3b8;
+  border-radius: 50%;
+  animation: medikiosk-bounce 1.2s infinite ease-in-out;
+}
+
+.medikiosk-typing-dot:nth-child(1) { animation-delay: 0s; }
+.medikiosk-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.medikiosk-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes medikiosk-bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); background-color: var(--medikiosk-primary); }
+}
+
+/* Input Area */
+.medikiosk-chat-input-area {
+  padding: 8px 10px;
+  background: var(--medikiosk-bg-white);
+  border-top: 1px solid var(--medikiosk-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.medikiosk-chat-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: var(--medikiosk-text-dark);
+  background-color: #f8fafc;
+  border: 1px solid var(--medikiosk-border);
+  border-radius: 20px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  font-family: inherit;
+}
+
+.medikiosk-chat-input:focus {
+  border-color: var(--medikiosk-primary);
+  background-color: #ffffff;
+}
+
+.medikiosk-chat-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--medikiosk-primary);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.medikiosk-chat-send-btn:hover {
+  background-color: var(--medikiosk-primary-hover);
+}
+
+.medikiosk-chat-send-btn:active {
+  transform: scale(0.92);
+}
+
+.medikiosk-chat-send-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transform: translateX(1px);
+}
+
+/* Disclaimer Footer */
+.medikiosk-disclaimer {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--medikiosk-text-muted);
+  text-align: center;
+  padding: 5px 10px 7px 10px;
+  background-color: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  user-select: none;
+}
+
+/* Mobile & Touchscreen Responsiveness */
+@media (max-width: 480px) {
+  .medikiosk-chat-window {
+    width: calc(100vw - 20px);
+    height: calc(100vh - 100px);
+    right: 10px;
+    bottom: 84px;
+    border-radius: 12px;
+  }
+  .medikiosk-chat-trigger {
+    bottom: 16px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+  }
+  .medikiosk-chat-input {
+    font-size: 14px; /* Prevents auto-zoom on iOS safari */
+  }
+}
